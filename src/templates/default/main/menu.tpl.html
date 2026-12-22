@@ -1,0 +1,36 @@
+<ul class="navbar-nav mr-auto psm-nav-links">
+	{% for item in menu %}
+	<li class="nav-item {{ item.active }}">
+		<a class="nav-link" href="{{ item.url|raw }}">
+			<i class="fas fa-{{ item.icon|default('circle') }}"></i>
+			<span>{{ item.label }}</span>
+			{% if item.active %}<span class="sr-only"> ({{ label_current }})</span>{% endif %}
+		</a>
+	</li>
+	{% endfor %}
+</ul>
+<noscript>
+	<ul class="navbar-nav mr-auto">
+		<li class="nav-item">
+			<a class="nav-link" href="{{ url_profile|raw }}"><i class="fas fa-user"></i> {{ label_profile }}</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="{{ url_logout|raw }}"><i class="fas fa-sign-out-alt"></i> {{ label_logout }}</a>
+		</li>
+		<span class="navbar-text">{{ label_usermenu }}</span>
+	</ul>
+</noscript>
+<noscript><div hidden></noscript>
+<ul class="navbar-nav psm-user-nav">
+	<li class="nav-item dropdown">
+		<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			<i class="fas fa-user-circle"></i>
+			<span>{{ label_usermenu }}</span>
+		</a>
+		<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+			<a class="dropdown-item" href="{{ url_profile|raw }}"><i class="fas fa-user-edit"></i> {{ label_profile }}</a>
+			<a class="dropdown-item" href="{{ url_logout|raw }}"><i class="fas fa-sign-out-alt"></i> {{ label_logout }}</a>
+		</div>
+	</li>
+</ul>
+<noscript></div></noscript>

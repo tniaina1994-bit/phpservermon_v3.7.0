@@ -1,0 +1,197 @@
+<script type="text/javascript" src="src/templates/default/static/plugin/momentjs/moment.js"></script>
+<script type="text/javascript" src="src/templates/default/static/plugin/chartjs/chart-2.7.3.min.js"></script>
+<script type="text/javascript" src="src/templates/default/static/plugin/hammer/hammer.min.js"></script>
+<script type="text/javascript" src="src/templates/default/static/plugin/chartjs/plugin-zoom.min.js"></script>
+{% for graph in graphs %}
+<div class="col-12 col-xl-6 mb-4">
+	<div class="card psm-info-card psm-chart-card h-100">
+		<div class="card-header psm-chart-header">
+			<span><i class="fas fa-chart-line"></i> {{ graph.title }}</span>
+			<noscript><div hidden></noscript>
+				<div class="btn-group btn-group-toggle btn-group-sm psm-chart-range" data-toggle="buttons">
+					{% for button in graph.buttons %}
+					<label class="btn btn-outline-secondary {{ button.class_active }}">
+						<input type="radio" name="{{ graph.button_name }}" value="{{ button.time }}" id="{{ button.unit }}" autocomplete="off" {% if button.class_active %} checked {% endif  %}> {{ button.label }}
+					</label>
+					{% endfor %}
+				</div>
+			<noscript></div></noscript>
+		</div>
+		<div class="card-body">
+			<div class="psm-chart-wrap chart-container">
+				<canvas id="{{ graph.id }}">Your browser does not support the canvas element.</canvas>
+			</div>
+			<div class="psm-chart-footer">
+				{% if graph.id == 'history_short' %}
+				<div id="meter" data-value="{{ graph.uptime|round(3) }}" translation="{{ graph.info.1.label|lower }}">
+					<span id="needle" style="transform: rotate({{ ((graph.uptime|round/100)*180)|round }}deg);"></span>
+				</div>
+				{% endif %}
+				<div class="psm-chart-stat">
+					<span class="psm-type-badge">
+						<i class="fas fa-stopwatch"></i>
+						{{ graph.info.0.label }}: {{ graph.info.0.value * 1000 }} ms
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% if graph.id == 'history_short' %}
+<script>
+	var historyShort = new Chart(document.getElementById("{{ graph.id }}").getContext('2d'), {
+		type: 'line',
+		data: {
+			datasets: [
+			{
+				data: {{ graph.lines.offline.value|raw }},
+				label: '{{ graph.lines.offline.name }}',
+				backgroundColor: '#ef4444',
+				borderColor: '#ef4444',
+				borderWidth: 2,
+				radius: 0,
+				pointStyle: 'crossRot',
+				fill: true,
+				spanGaps: false,
+			},
+			{
+				data: {{ graph.lines.online.value|raw }},
+				label: '{{graph.lines.online.name }}',
+				fill: false,
+				spanGaps: false,
+				backgroundColor: '#10b981',
+				borderColor: '#10b981',
+				lineTension: 0,
+				steppedLine: true
+			},
+			]
+		},
+		options: {
+			maintainAspectRatio: false,
+			scales: {
+				yAxes: [{
+					ticks: {
+						min: 0.0
+					}
+				}],
+				xAxes: [{
+					type: 'time',
+					time: {
+						unit: '{{ graph.unit }}',
+						minUnit: 'hour',
+						min: {{ graph.start_timestamp }},
+						max: {{ graph.end_timestamp }},
+					},
+					distribution: 'linear',
+					ticks: {
+						source: 'auto',
+					}
+				}]
+			},
+			plugins: {
+				zoom: {
+					pan: {
+						enabled: true,
+						mode: 'x',
+                        rangeMax: {
+                            x: new Date,
+                        },
+					},
+					zoom: {
+						enabled: true,
+						mode: 'x',
+                        rangeMax: {
+                            x: new Date,
+                        },
+                        speed: 0.05,
+					}
+				}
+			}
+		}
+	});
+</script>
+{% elseif graph.id == 'history_long' %}
+<script>
+	var colors = {
+		latency_min: 'rgb(244, 63, 94)',
+		latency_avg: 'rgb(37, 99, 235)',
+		latency_max: 'rgb(245, 158, 11)'
+	}
+	var historyLong = new Chart(document.getElementById("{{ graph.id }}").getContext('2d'), {
+		type: 'line',
+		data: {
+			datasets: [
+			{% for key,line in graph.lines %}
+			{
+				data: {{ line.value|raw }},
+				label: '{{ line.name }}',
+				backgroundColor: colors['{{key}}'],
+				borderColor: colors['{{key}}'],
+			},
+			{% endfor %}
+			]
+		},
+		options: {
+			maintainAspectRatio: false,
+			animation: {
+				easing: 'easeInOutExpo',
+			},
+			tooltips: {
+				mode: 'index'
+			},
+			scales: {
+				yAxes: [{
+					ticks: {
+						min: 0.0
+					}
+				}],
+				xAxes: [{
+					type: 'time',
+					time: {
+						unit: '{{ graph.unit }}',
+						minUnit: 'day',
+						min: {{ graph.start_timestamp }},
+						max: {{ graph.end_timestamp }},
+					},
+					distribution: 'linear',
+					ticks: {
+						source: 'auto',
+					}
+				}]
+			},
+			plugins: {
+				zoom: {
+					pan: {
+						enabled: true,
+						mode: 'x',
+                        rangeMax: {
+                            x: new Date,
+                        },
+					},
+					zoom: {
+						enabled: true,
+						mode: 'x',
+                        rangeMax: {
+                            x: new Date,
+                        },
+                        speed: 0.05,
+					}
+				}
+			}
+		}
+	});
+</script>
+{% else %}
+<script>
+	alert('Graph is missing the \'javascript part\'.');
+</script>
+{% endif %}
+{% endfor %}
+<script>
+document.onreadystatechange = function () {
+  if (document.readyState === 'interactive') {
+    $.getScript("src/templates/default/static/js/history.js");
+  }
+}
+</script>

@@ -1,0 +1,325 @@
+{% import 'main/macros.tpl.html' as macro %}
+{{ macro.input_csrf() }}
+{% set status_key = status|lower %}
+{% if status_key == 'on' %}
+	{% set status_label = label_online %}
+{% elseif status_key == 'warning' %}
+	{% set status_label = label_warning %}
+{% elseif status_key == 'off' %}
+	{% set status_label = label_offline %}
+{% else %}
+	{% set status_label = status %}
+{% endif %}
+
+<div class="psm-server-view">
+	<section class="psm-server-hero psm-hero-{{ status_key }}">
+		<div class="psm-hero-icon">
+			{% if status_key == 'on' %}
+			<i class="fas fa-check-circle"></i>
+			<noscript><span>&#10003;</span></noscript>
+			{% elseif status_key == 'warning' %}
+			<i class="fas fa-exclamation-triangle"></i>
+			<noscript><span>&#9888;</span></noscript>
+			{% elseif status_key == 'off' %}
+			<i class="fas fa-times-circle"></i>
+			<noscript><span>&#10005;</span></noscript>
+			{% else %}
+			<i class="fas fa-question-circle"></i>
+			<noscript><span>&#8263;</span></noscript>
+			{% endif %}
+		</div>
+		<div class="psm-hero-main">
+			<div class="psm-hero-kicker">
+				{% if type_raw == 'website' %}
+				<i class="fas fa-globe"></i>
+				{% elseif type_raw == 'service' %}
+				<i class="fas fa-server"></i>
+				{% elseif type_raw == 'dns' %}
+				<i class="fas fa-network-wired"></i>
+				{% else %}
+				<i class="fas fa-satellite-dish"></i>
+				{% endif %}
+				{{ type }}
+			</div>
+			<h2 class="psm-hero-title">{{ label }}</h2>
+			<div class="psm-hero-address">
+				{% if type_raw == 'website' %}
+				<i class="fas fa-link"></i>
+				<a href="{{ ip|raw }}" title="{{ ip|raw }}" target="_blank" rel="noopener">{{ ip|raw }}</a>
+				{% else %}
+				<i class="fas fa-network-wired"></i>
+				<span>{{ ip }}</span>{% if type_raw == 'service' and port %}<span class="psm-hero-port">:{{ port }}</span>{% endif %}
+				{% endif %}
+			</div>
+			<div class="psm-hero-tags">
+				<span class="psm-status-pill psm-pill-{{ status_key }}">
+					{% if status_key == 'on' %}
+					<i class="fas fa-check-circle"></i>
+					{% elseif status_key == 'warning' %}
+					<i class="fas fa-exclamation-triangle"></i>
+					{% else %}
+					<i class="fas fa-times-circle"></i>
+					{% endif %}
+					{{ status_label }}
+				</span>
+				{% if active|lower == 'yes' %}
+				<span class="psm-type-badge"><i class="fas fa-eye"></i> {{ label_monitoring }}</span>
+				{% else %}
+				<span class="psm-type-badge"><i class="fas fa-eye-slash"></i> {{ label_no_monitoring|default(label_monitoring) }}</span>
+				{% endif %}
+			</div>
+		</div>
+		<div class="psm-hero-metrics">
+			<div class="psm-hero-metric">
+				<span>{{ label_rtime }}</span>
+				<strong>{{ (rtime * 1000)|round(2) }} <small>{{ label_milliseconds }}</small></strong>
+			</div>
+			<div class="psm-hero-metric">
+				<span>{{ label_last_check }}</span>
+				<strong>{{ last_check }}</strong>
+			</div>
+		</div>
+	</section>
+
+	<div class="row">
+		<div class="col-12 col-xl-7 mb-4">
+			<div class="card psm-info-card h-100">
+				<div class="card-header">
+					<i class="fas fa-sliders-h"></i> {{ label_settings }}
+				</div>
+				<div class="card-body">
+					<dl class="psm-detail-grid">
+						<div class="psm-detail-item">
+							<dt>{{ label_type }}</dt>
+							<dd>{{ type }}</dd>
+						</div>
+						<div class="psm-detail-item">
+							<dt>{{ label_domain }}</dt>
+							<dd class="psm-break">{{ ip|raw }}</dd>
+						</div>
+						{% if type_raw == 'service' or type_raw == 'website' %}
+						<div class="psm-detail-item">
+							<dt>{{ label_port }}</dt>
+							<dd>{{ port }}</dd>
+						</div>
+						{% endif %}
+						{% if type_raw == 'dns' %}
+						<div class="psm-detail-item">
+							<dt>{{ label_dns_record_type }}</dt>
+							<dd>{{ dns_record_type|default('A') }}</dd>
+						</div>
+						{% endif %}
+						<div class="psm-detail-item">
+							<dt>{{ label_warning_threshold }}</dt>
+							<dd>{{ warning_threshold }}</dd>
+						</div>
+						<div class="psm-detail-item">
+							<dt>{{ label_timeout }}</dt>
+							<dd>{{ timeout }} {{ label_seconds }}</dd>
+						</div>
+						<div class="psm-detail-item">
+							<dt>{{ label_check_interval }}</dt>
+							<dd>{{ check_interval|default(1) }} {{ label_minutes }}</dd>
+						</div>
+						<div class="psm-detail-item">
+							<dt>{{ label_max_response_time }}</dt>
+							<dd>{% if max_response_time|default(0) > 0 %}{{ max_response_time }} {{ label_milliseconds }}{% else %}<span class="text-muted">—</span>{% endif %}</dd>
+						</div>
+						{% if type_raw == 'website' %}
+						<div class="psm-detail-item">
+							<dt>{{ label_ssl_cert_expiry_days }}</dt>
+							<dd>{{ ssl_cert_expiry_days|default(0) }} {{ label_days }}</dd>
+						</div>
+						{% endif %}
+						<div class="psm-detail-item">
+							<dt>{{ label_monitoring }}</dt>
+							<dd>
+								{% if active|lower == 'yes' %}
+								<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>
+								{% else %}
+								<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>
+								{% endif %}
+							</dd>
+						</div>
+					</dl>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 col-xl-5 mb-4">
+			<div class="card psm-info-card mb-4">
+				<div class="card-header">
+					<i class="fas fa-heartbeat"></i> {{ label_status }}
+				</div>
+				<div class="card-body p-0">
+					<ul class="psm-status-list">
+						<li>
+							<span>{{ label_last_online }}</span>
+							<strong>{{ last_online }}</strong>
+						</li>
+						<li>
+							<span>{{ label_last_offline }}</span>
+							<strong>{{ last_offline }}</strong>
+						</li>
+						<li>
+							<span>{{ label_last_check }}</span>
+							<strong>{{ last_check }}</strong>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="card psm-info-card">
+				<div class="card-header">
+					<i class="fas fa-bell"></i> {{ label_fieldset_monitoring }}
+				</div>
+				<div class="card-body">
+					<div class="psm-notify-grid">
+						<div class="psm-notify-row">
+							<span><i class="fas fa-envelope"></i> {{ label_email }}</span>
+							{% if email|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fas fa-sms"></i> {{ label_sms }}</span>
+							{% if sms|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fab fa-discord"></i> {{ label_discord }}</span>
+							{% if discord|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fas fa-bell"></i> {{ label_pushover }}</span>
+							{% if pushover|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fab fa-telegram"></i> {{ label_telegram }}</span>
+							{% if telegram|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fas fa-comments"></i> {{ label_jabber }}</span>
+							{% if jabber|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+						<div class="psm-notify-row">
+							<span><i class="fas fa-share-alt"></i> {{ label_webhook }}</span>
+							{% if webhook|lower == 'yes' %}<span class="psm-status-pill psm-pill-online">{{ label_yes }}</span>{% else %}<span class="psm-status-pill psm-pill-muted">{{ label_no }}</span>{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-12 mb-4">
+			<div class="card psm-info-card">
+				<div class="card-header">
+					<i class="fas fa-terminal"></i> {{ label_output }}
+				</div>
+				<div class="card-body">
+					<div class="psm-output-grid">
+						<div class="psm-output-block">
+							<h4>{{ label_last_error }}</h4>
+							<div class="psm-output-value psm-output-error">
+								{% if last_error is not empty %}{{ last_error|nl2br }}{% else %}<span class="text-muted">—</span>{% endif %}
+							</div>
+						</div>
+						<div class="psm-output-block">
+							<h4>{{ label_last_output }}</h4>
+							<div class="psm-output-value">
+								{% if last_output_truncated is not empty %}{{ last_output_truncated|raw|nl2br }}{% else %}<span class="text-muted">—</span>{% endif %}
+							</div>
+							{% if last_output_truncated != last_output %}
+							<button type="button" class="btn btn-sm btn-outline-primary psm-output-more" data-toggle="modal" data-target="#modal_last_output">
+								Show more...
+							</button>
+							{% endif %}
+						</div>
+						<div class="psm-output-block">
+							<h4>{{ label_last_error_output }}</h4>
+							<div class="psm-output-value">
+								{% if last_error_output_truncated is not empty %}{{ last_error_output_truncated|nl2br }}{% else %}<span class="text-muted">—</span>{% endif %}
+							</div>
+							{% if last_error_output_truncated != last_error_output %}
+							<button type="button" class="btn btn-sm btn-outline-primary psm-output-more" data-toggle="modal" data-target="#modal_last_error">
+								Show more...
+							</button>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row psm-history-row">
+		{{ html_history|raw }}
+	</div>
+
+	{% if log_entries %}
+	<div class="row mt-2">
+		<div class="col-12 mb-4">
+			<div class="card psm-info-card">
+				<div class="card-header">
+					<i class="fas fa-history"></i> {{ label_log_title }}
+				</div>
+				<div class="card-body p-0">
+					<div class="table-responsive">
+						<table class="table psm-table mb-0">
+							<thead>
+							<tr>
+								<th scope="col" class="psm-col-date">{{ label_date }}</th>
+								<th scope="col">{{ label_message }}</th>
+							</tr>
+							</thead>
+							<tbody>
+							{% for entry in log_entries %}
+							<tr>
+								<td><time>{{ entry.datetime_format }}</time></td>
+								<td class="full">{{ entry.message|raw }}</td>
+							</tr>
+							{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	{% endif %}
+
+	<div class="modal fade" id="modal_last_output" tabindex="-1" role="dialog" aria-labelledby="modal_last_output_label" aria-hidden="true">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="modal_last_output_label">{{ label_last_output }}</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body psm-modal-output">
+					{{ last_output|raw|nl2br }}
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modal_last_error" tabindex="-1" role="dialog" aria-labelledby="modal_last_error_label" aria-hidden="true">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="modal_last_error_label">{{ label_last_error_output }}</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body psm-modal-output">
+					{{ last_error_output|nl2br }}
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

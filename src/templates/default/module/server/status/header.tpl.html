@@ -1,0 +1,12 @@
+<div class="btn-group btn-group-sm psm-layout-toggle" role="group" aria-label="Layout">
+	<button type="button" class="btn btn-secondary {% if block_layout_active %} active {% endif %}"
+		id="block-layout" aria-label="Block layout" title="Block layout"
+		onclick="psm_saveLayout(0)">
+		<i class="fas fa-th-large"></i>
+	</button>
+	<button type="button" class="btn btn-secondary {% if list_layout_active %} active {% endif %}"
+		id="table-layout" aria-label="List layout" title="List layout"
+		onclick="psm_saveLayout(1)">
+		<i class="fas fa-list"></i>
+	</button>
+</div>

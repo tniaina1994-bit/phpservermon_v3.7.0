@@ -1,0 +1,29 @@
+{
+    "_hash": "39c3d04aa92bfa6d8a62e3e98d8d98fed778cd65e7e49640b520029146dc85a9",
+    "patches": {
+        "php-pushover/php-pushover": [
+            {
+                "package": "php-pushover/php-pushover",
+                "description": "Replace deprecated (boolean) cast with (bool) for PHP 8.5",
+                "url": "patches/php-pushover-php85-cast.patch",
+                "sha256": "33c103512370596509f5da41c85654c4b0daac4d5a3ece83c8e53d42a9e97dc4",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "jaxl/jaxl": [
+            {
+                "package": "jaxl/jaxl",
+                "description": "Fix PHP 8.5 deprecations in JAXL",
+                "url": "patches/jaxl-php85-deprecations.patch",
+                "sha256": "207d7242728849698b7673d516d0a6f79e65753311119d05868044b7d54f3015",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

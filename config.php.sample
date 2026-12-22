@@ -1,0 +1,14 @@
+<?php
+define('PSM_DB_PREFIX', 'monitor_');
+define('PSM_DB_TYPE', 'pgsql'); // pgsql (PostgreSQL), mysql (MySQL/MariaDB), or auto
+define('PSM_DB_USER', 'db_user');
+define('PSM_DB_PASS', 'db_pass');
+define('PSM_DB_NAME', 'db_name');
+define('PSM_DB_HOST', 'localhost');
+define('PSM_DB_PORT', '5432'); // 5432 (default for PostgreSQL) or 3306 (default for MySQL/MariaDB). Leave empty to use the driver default.
+define('PSM_BASE_URL', '');
+define('PSM_WEBCRON_KEY', '');
+define('PSM_WEBCRON_ENABLE_IP_WHITELIST', 'true'); // Enable IP whitelisting for calling webcron
+define('PSM_PUBLIC', false);
+define('PSM_UPTIME_ARCHIVE', 'monthly');
+

@@ -1,0 +1,44 @@
+--- a/src/JAXL/core/jaxl_util.php
++++ b/src/JAXL/core/jaxl_util.php
+@@ -47,7 +47,7 @@
+     public static function get_nonce($binary = true)
+     {
+         $nce = '';
+-        mt_srand((double) microtime()*10000000);
++        mt_srand((int) ((float) microtime() * 10000000));
+         for ($i = 0; $i<32; $i++) {
+             $nce .= chr(mt_rand(0, 255));
+         }
+--- a/src/JAXL/core/jaxl_xml_stream.php
++++ b/src/JAXL/core/jaxl_xml_stream.php
+@@ -76,13 +76,13 @@
+     public function __destruct()
+     {
+         //JAXLLogger::debug("cleaning up xml parser...");
+-        @xml_parser_free($this->parser);
++        // xml_parser_free() is deprecated as of PHP 8.5; XMLParser objects are freed automatically.
+     }
+ 
+     public function reset_parser()
+     {
+         $this->parse_final(null);
+-        @xml_parser_free($this->parser);
++        // xml_parser_free() is deprecated as of PHP 8.5; XMLParser objects are freed automatically.
+         $this->parser = null;
+         $this->init_parser();
+     }
+--- a/src/JAXL/core/jaxl_pipe.php
++++ b/src/JAXL/core/jaxl_pipe.php
+@@ -63,6 +63,12 @@
+     /** @var string */
+     public $name = null;
+ 
++    /** @var JAXLEvent */
++    protected $ev = null;
++
++    /** @var callable */
++    protected $read_cb = null;
++
+     /** @var string */
+     private $pipes_folder = null;
+ 

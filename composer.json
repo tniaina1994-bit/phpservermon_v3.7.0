@@ -1,0 +1,55 @@
+{
+	"name": "phpservermon/phpservermon",
+	"description": "PHP Server Monitor",
+	"license": "GPL-3.0-or-later",
+	"homepage": "https://www.phpservermonitor.org",
+	"require": {
+		"php": "^8.5",
+		"ext-curl": "*",
+		"ext-json": "*",
+		"ext-pdo": "*",
+		"ext-xml": "*",
+		"phpmailer/phpmailer": "^7.5",
+		"symfony/config": "^7.4",
+		"symfony/dependency-injection": "^7.4",
+		"symfony/event-dispatcher": "^7.4",
+		"symfony/http-foundation": "^7.4",
+		"symfony/filesystem": "^7.4",
+		"symfony/deprecation-contracts": "^3.8",
+		"symfony/event-dispatcher-contracts": "^3.8",
+		"php-pushover/php-pushover": "^1.0",
+		"twig/twig": "^3.32.1",
+		"jaxl/jaxl": "^3.1",
+		"viharm/psm-ldap-auth": "^1.1",
+		"cweagans/composer-patches": "^2.0"
+	},
+	"suggest": {
+		"ext-pdo_pgsql": "Required to use PostgreSQL as database backend",
+		"ext-pdo_mysql": "Required to use MySQL/MariaDB as database backend"
+	},
+	"autoload": {
+		"files": [
+			"./src/includes/psmconfig.inc.php",
+			"./src/includes/functions.inc.php"
+		],
+		"psr-4": {
+			"psm\\": "src/psm/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"cweagans/composer-patches": true,
+			"mnsami/composer-custom-directory-installer": true
+		}
+	},
+	"extra": {
+		"patches": {
+			"php-pushover/php-pushover": {
+				"Replace deprecated (boolean) cast with (bool) for PHP 8.5": "patches/php-pushover-php85-cast.patch"
+			},
+			"jaxl/jaxl": {
+				"Fix PHP 8.5 deprecations in JAXL": "patches/jaxl-php85-deprecations.patch"
+			}
+		}
+	}
+}

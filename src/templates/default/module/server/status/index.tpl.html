@@ -1,0 +1,202 @@
+{% import 'main/macros.tpl.html' as macro %}
+{{ macro.input_csrf() }}
+
+{% macro status_card(server, state, state_label, label_last_online, label_last_offline, label_last_check, label_rtime) %}
+<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+	<article class="psm-server-card psm-state-{{ state }}" onclick="window.location.href='{{ server.url_view|raw }}'">
+		<div class="psm-server-card-head">
+			<div class="psm-server-icon">
+				{% if server.type_raw == 'website' %}
+				<i class="fas fa-globe"></i>
+				{% elseif server.type_raw == 'service' %}
+				<i class="fas fa-server"></i>
+				{% elseif server.type_raw == 'dns' %}
+				<i class="fas fa-network-wired"></i>
+				{% else %}
+				<i class="fas fa-satellite-dish"></i>
+				{% endif %}
+			</div>
+			<div class="psm-server-title">
+				<h3><a href="{{ server.url_view|raw }}">{{ server.label }}<span class="sr-only"> ({{ state_label }})</span></a></h3>
+				<div class="psm-server-address">
+					<span class="psm-type-badge">{{ server.type }}</span>
+					<span class="psm-server-host">{{ server.ip }}{% if server.type_raw == 'service' and server.port %}:{{ server.port }}{% endif %}</span>
+				</div>
+			</div>
+			<span class="psm-status-pill psm-pill-{{ state }}">
+				{% if state == 'online' %}
+				<i class="fas fa-check-circle"></i>
+				{% elseif state == 'warning' %}
+				<i class="fas fa-exclamation-triangle"></i>
+				{% else %}
+				<i class="fas fa-times-circle"></i>
+				{% endif %}
+				{{ state_label }}
+			</span>
+		</div>
+		<div class="psm-server-meta">
+			<div class="psm-meta-item">
+				<span>{{ label_rtime }}</span>
+				<strong>{{ (server.rtime * 1000)|round(2) }} ms</strong>
+			</div>
+			<div class="psm-meta-item">
+				<span>{{ label_last_check }}</span>
+				<strong>{{ server.last_checked_nice }}</strong>
+			</div>
+			<div class="psm-meta-item">
+				<span>{{ label_last_online }}</span>
+				<strong>{{ server.last_online_nice }}</strong>
+			</div>
+			<div class="psm-meta-item">
+				<span>{{ label_last_offline }}</span>
+				<strong>{{ server.last_offline_nice }}{% if state == 'online' and server.last_offline_duration_nice %} <small>{{ server.last_offline_duration_nice }}</small>{% endif %}</strong>
+			</div>
+		</div>
+		{% if server.error %}
+		<div class="psm-server-error">
+			<i class="fas fa-circle-info"></i>
+			<span>{{ server.error }}</span>
+		</div>
+		{% endif %}
+	</article>
+</div>
+{% endmacro %}
+
+{% macro status_row(server, state, state_label, label_last_online, label_last_offline, label_last_check, label_rtime) %}
+<tr class="psm-row-{{ state }}" onclick="window.location.href='{{ server.url_view|raw }}'">
+	<th scope="row">
+		<div class="psm-table-server">
+			<span class="psm-status-dot psm-dot-{{ state }}"></span>
+			<div>
+				<a href="{{ server.url_view|raw }}">{{ server.label }}<span class="sr-only"> ({{ state_label }})</span></a>
+				<small>{{ server.ip }}{% if server.type_raw == 'service' and server.port %}:{{ server.port }}{% endif %}</small>
+			</div>
+		</div>
+	</th>
+	<td>
+		<span class="psm-status-pill psm-pill-{{ state }}">
+			{% if state == 'online' %}
+			<i class="fas fa-check-circle"></i>
+			{% elseif state == 'warning' %}
+			<i class="fas fa-exclamation-triangle"></i>
+			{% else %}
+			<i class="fas fa-times-circle"></i>
+			{% endif %}
+			{{ state_label }}
+		</span>
+	</td>
+	<td><span class="psm-type-badge">{{ server.type }}</span></td>
+	<td>{{ server.last_online_nice }}</td>
+	<td>{{ server.last_offline_nice }}{% if state == 'warning' or state == 'online' %} {{ server.last_offline_duration_nice }}{% endif %}</td>
+	<td>{{ server.last_checked_nice }}</td>
+	<td>{% if server.rtime is not null %}<span class="psm-latency">{{ (server.rtime * 1000)|round(2) }} ms</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
+</tr>
+{% endmacro %}
+
+<div class="psm-status-page">
+	<div class="psm-summary-grid">
+		<div class="psm-stat-card psm-stat-total">
+			<div class="psm-stat-icon"><i class="fas fa-layer-group"></i></div>
+			<div>
+				<div class="psm-stat-value">{{ count_total }}</div>
+				<div class="psm-stat-label">{{ label_summary_total }}</div>
+			</div>
+		</div>
+		<div class="psm-stat-card psm-stat-online">
+			<div class="psm-stat-icon"><i class="fas fa-check-circle"></i></div>
+			<div>
+				<div class="psm-stat-value">{{ count_online }}</div>
+				<div class="psm-stat-label">{{ label_summary_online }}</div>
+			</div>
+		</div>
+		<div class="psm-stat-card psm-stat-warning">
+			<div class="psm-stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+			<div>
+				<div class="psm-stat-value">{{ count_warning }}</div>
+				<div class="psm-stat-label">{{ label_summary_warning }}</div>
+			</div>
+		</div>
+		<div class="psm-stat-card psm-stat-offline">
+			<div class="psm-stat-icon"><i class="fas fa-times-circle"></i></div>
+			<div>
+				<div class="psm-stat-value">{{ count_offline }}</div>
+				<div class="psm-stat-label">{{ label_summary_offline }}</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="flow-layout" class="{{ block_layout_active }}" aria-labelledby="block-layout">
+		{% if servers_offline or servers_warning or servers_online %}
+		<div class="row psm-card-grid">
+			{% for server in servers_offline %}
+				{{ _self.status_card(server, 'offline', label_offline, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+			{% endfor %}
+			{% for server in servers_warning %}
+				{{ _self.status_card(server, 'warning', label_warning, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+			{% endfor %}
+			{% for server in servers_online %}
+				{{ _self.status_card(server, 'online', label_online, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+			{% endfor %}
+		</div>
+		{% else %}
+		<div class="psm-empty-state">
+			<div class="psm-empty-icon"><i class="fas fa-server"></i></div>
+			<h2>{{ label_none }}</h2>
+			<button class="btn btn-primary" onclick="window.location.href='{{ url_save|raw }}'">{{ label_add_server }}</button>
+		</div>
+		{% endif %}
+	</div>
+
+	<div id="list-layout" class="{{ list_layout_active }}" aria-labelledby="block-layout" style="display:none;">
+		{% if servers_offline or servers_warning or servers_online %}
+		<div class="psm-panel psm-table-card">
+			<div class="table-responsive">
+				<table class="table psm-table psm-status-table mb-0">
+					<thead>
+						<tr>
+							<th scope="col">{{ label_server }}</th>
+							<th scope="col">{{ label_status }}</th>
+							<th scope="col">{{ label_type }}</th>
+							<th scope="col">{{ label_last_online }}</th>
+							<th scope="col">{{ label_last_offline }}</th>
+							<th scope="col">{{ label_last_check }}</th>
+							<th scope="col">{{ label_rtime }}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for server in servers_offline %}
+							{{ _self.status_row(server, 'offline', label_offline, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+						{% endfor %}
+						{% for server in servers_warning %}
+							{{ _self.status_row(server, 'warning', label_warning, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+						{% endfor %}
+						{% for server in servers_online %}
+							{{ _self.status_row(server, 'online', label_online, label_last_online, label_last_offline, label_last_check, label_rtime) }}
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+		{% else %}
+		<div class="psm-empty-state">
+			<div class="psm-empty-icon"><i class="fas fa-server"></i></div>
+			<h2>{{ label_none }}</h2>
+			<button class="btn btn-primary" onclick="window.location.href='{{ url_save|raw }}'">{{ label_add_server }}</button>
+		</div>
+		{% endif %}
+	</div>
+</div>
+
+{% if auto_refresh %}
+<script>
+setInterval(function() {
+	$.ajax({
+		url:"?",
+		success: function(html, status) {
+			$("#content").html(html);
+			psm_setLayout({{ layout }});
+		}
+	});
+}, {{ auto_refresh_seconds }} * 1000);
+</script>
+{% endif %}

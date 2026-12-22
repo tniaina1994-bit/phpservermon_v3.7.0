@@ -1,0 +1,11 @@
+--- a/Pushover.php
++++ b/Pushover.php
+@@ -453,7 +453,7 @@
+      * @return void
+      */
+     public function setDebug ($debug) {
+-        $this->_debug = (boolean)$debug;
++        $this->_debug = (bool)$debug;
+     }
+ 
+     /**

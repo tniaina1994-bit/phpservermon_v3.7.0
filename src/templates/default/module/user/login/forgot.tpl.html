@@ -1,0 +1,13 @@
+{% import 'main/macros.tpl.html' as macro %}
+<form class="form-forgot psm-auth-form text-center" method="POST">
+  {{ macro.input_csrf() }}
+  <div class="psm-auth-brand">
+    <span class="psm-brand-mark"><i class="fas fa-key"></i></span>
+  </div>
+  <p class="psm-auth-product">PHP Server Monitor</p>
+  <h1 class="h3 mb-4 font-weight-bold">{{ title_forgot }}</h1>
+  <label for="input-username" class="sr-only">{{ label_username }}</label>
+  <input type="text" name="user_name" id="input-username" class="form-control mb-3" value="{{ value_user_name }}" placeholder="{{ label_username }}" required autofocus>
+  <button class="btn btn-lg btn-primary btn-block psm-auth-submit" type="submit">{{ label_submit }}</button>
+  <a class="btn btn-link btn-sm psm-auth-link" href="?">{{ label_go_back }}</a>
+</form>
