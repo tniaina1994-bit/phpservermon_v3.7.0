@@ -10,7 +10,7 @@
 		"ext-pdo": "*",
 		"ext-xml": "*",
 		"phpmailer/phpmailer": "^7.5",
-		"symfony/config": "^7.4",
+		"symfony/config": "^8.2",
 		"symfony/dependency-injection": "^7.4",
 		"symfony/event-dispatcher": "^7.4",
 		"symfony/http-foundation": "^7.4",
