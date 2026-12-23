@@ -85,10 +85,14 @@ namespace {
         // this will also fill in every part that is not translated in other translation files
         $default_lang_file = PSM_PATH_LANG . 'en_US.lang.php';
 
-        file_exists($default_lang_file) ? require $default_lang_file :
-            trigger_error("English translation needs to be installed at all time!", E_USER_ERROR);
-        isset($sm_lang) ? $GLOBALS['sm_lang_default'] = $sm_lang :
-            trigger_error("\$sm_lang not found in English translation!", E_USER_ERROR);
+        if (!file_exists($default_lang_file)) {
+            throw new \RuntimeException("English translation needs to be installed at all time!");
+        }
+        require $default_lang_file;
+        if (!isset($sm_lang)) {
+            throw new \RuntimeException("\$sm_lang not found in English translation!");
+        }
+        $GLOBALS['sm_lang_default'] = $sm_lang;
         unset($sm_lang);
         // load translation is the selected language is not English (en_US)
         if ($lang != "en_US") {
@@ -725,98 +729,26 @@ namespace {
     /**
      * Prepare a new SMS util.
      *
-     * @return \psm\Txtmsg\TxtmsgInterface
+     * Gateways are discovered from the Txtmsg directory and must implement
+     * TxtmsgInterface. This keeps the gateway list in sync with the classes.
+     *
+     * @return \psm\Txtmsg\TxtmsgInterface|null
      */
     function psm_build_sms()
     {
         $sms = null;
+        $gateway_id = strtolower((string) psm_get_conf('sms_gateway'));
+        $gateways = psm_get_sms_gateways();
 
-        // open the right class
-        // not making this any more dynamic, because perhaps some gateways need custom settings
-        switch (strtolower(psm_get_conf('sms_gateway'))) {
-            case 'mosms':
-                $sms = new \psm\Txtmsg\Mosms();
-                break;
-            case 'smsit':
-                $sms = new \psm\Txtmsg\Smsit();
-                break;
-            case 'inetworx':
-                $sms = new \psm\Txtmsg\Inetworx();
-                break;
-            case 'messagebird':
-                $sms = new \psm\Txtmsg\Messagebird();
-                break;
-            case 'spryng':
-                $sms = new \psm\Txtmsg\Spryng();
-                break;
-            case 'clickatell':
-                $sms = new \psm\Txtmsg\Clickatell();
-                break;
-            case 'textmarketer':
-                $sms = new \psm\Txtmsg\Textmarketer();
-                break;
-            case 'smsglobal':
-                $sms = new \psm\Txtmsg\Smsglobal();
-                break;
-            case 'infobip':
-                $sms = new \psm\Txtmsg\Infobip();
-                break;
-            case 'freevoipdeal':
-                $sms = new \psm\Txtmsg\FreeVoipDeal();
-                break;
-            case 'nexmo':
-                $sms = new \psm\Txtmsg\Nexmo();
-                break;
-            case 'freemobilesms':
-                $sms = new \psm\Txtmsg\FreeMobileSMS();
-                break;
-            case 'clicksend':
-                $sms = new \psm\Txtmsg\ClickSend();
-                break;
-            case 'octopush':
-                $sms = new \psm\Txtmsg\Octopush();
-                break;
-            case 'ovhsms':
-                $sms = new \psm\Txtmsg\OVHsms();
-                break;
-            case 'smsgw':
-                $sms = new \psm\Txtmsg\Smsgw();
-                break;
-            case 'twilio':
-                $sms = new \psm\Txtmsg\Twilio();
-                break;
-            case 'cmbulksms':
-                $sms = new \psm\Txtmsg\CMBulkSMS();
-                break;
-            case 'gatewayapi':
-                $sms = new \psm\Txtmsg\GatewayAPI();
-                break;
-            case 'callr':
-                $sms = new \psm\Txtmsg\Callr();
-                break;
-            case 'plivo':
-                $sms = new \psm\Txtmsg\Plivo();
-                break;
-            case 'solutionsinfini':
-                $sms = new \psm\Txtmsg\SolutionsInfini();
-                break;
-            case 'ysmal':
-                $sms = new \psm\Txtmsg\Ysmal();
-            case 'smsapi':
-                $sms = new \psm\Txtmsg\SMSAPI();
-                break;
-            case 'promosms':
-                $sms = new \psm\Txtmsg\PromoSMS();
-            case 'labsmobile':
-                $sms = new \psm\Txtmsg\LabsMobile();
-                break;
-            case 'tele2':
-                $sms = new \psm\Txtmsg\Tele2();
-                break;
+        if (isset($gateways[$gateway_id])) {
+            $class = '\\psm\\Txtmsg\\' . $gateways[$gateway_id];
+            if (class_exists($class) && is_subclass_of($class, \psm\Txtmsg\TxtmsgInterface::class)) {
+                $sms = new $class();
+            }
         }
 
         // copy login information from the config file
-        if ($sms) {
+        if ($sms instanceof \psm\Txtmsg\TxtmsgInterface) {
             $sms->setLogin(psm_get_conf('sms_gateway_username'), psm_get_conf('sms_gateway_password'));
             $sms->setOriginator(psm_get_conf('sms_from'));
         }

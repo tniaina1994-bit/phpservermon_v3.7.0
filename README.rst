@@ -94,7 +94,7 @@ Requirements
 
 * Web server
 * PostgreSQL or MySQL/MariaDB database
-* PHP 8.5+
+* PHP 8.2+ (8.2 to 8.5 supported)
 * PHP Extensions (modules)
 
   * ext-curl

@@ -74,9 +74,9 @@ class InstallController extends AbstractController
         $errors = 0;
 
         $phpv = phpversion();
-        if (version_compare($phpv, '8.5.0', '<')) {
+        if (version_compare($phpv, '8.2.0', '<')) {
             $errors++;
-            $this->addMessage('PHP 8.5+ is required to run PHP Server Monitor. You\'re using ' .
+            $this->addMessage('PHP 8.2+ is required to run PHP Server Monitor. You\'re using ' .
                 $phpv . '.', 'error');
         } else {
             $this->addMessage('PHP version: ' . $phpv, 'success');

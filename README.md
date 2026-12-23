@@ -15,12 +15,12 @@ Dépôt : <https://github.com/tniaina1994-bit/phpservermon_v3.7.0>
 - Tâche cron configurable pour lancer les vérifications automatiquement.
 - Interface web responsive, avec traduction française disponible.
 - **Base de données multi-driver** : PostgreSQL et MySQL/MariaDB.
-- Compatible **PHP 8.5+**.
+- Compatible **PHP 8.2 à 8.5**.
 
 ## Prérequis
 
 - Serveur web (Apache, Nginx, etc.)
-- PHP 8.5 ou supérieur
+- PHP 8.2 ou supérieur (8.2 à 8.5 supportés)
 - Une base de données **PostgreSQL** ou **MySQL/MariaDB**
 - Extensions PHP :
   - `curl`, `ctype`, `filter`, `hash`, `json`, `libxml`, `openssl`, `pdo`, `pcre`, `sockets`, `xml`
