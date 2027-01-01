@@ -60,8 +60,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-02-12T04:58:58+00:00",
-            "published-time": "2023-02-12T05:06:43+00:00"
+            "time": "2023-02-12T04:58:58+00:00"
         },
         {
             "name": "cweagans/composer-patches",
@@ -128,8 +127,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-10-30T23:44:22+00:00",
-            "published-time": "2025-10-31T01:21:00+00:00"
+            "time": "2025-10-30T23:44:22+00:00"
         },
         {
             "name": "jaxl/jaxl",
@@ -208,8 +206,7 @@
                 "source": "https://github.com/jaxl/JAXL"
             },
             "abandoned": true,
-            "time": "2016-09-13T01:59:35+00:00",
-            "published-time": "2016-09-13T02:01:39+00:00"
+            "time": "2016-09-13T01:59:35+00:00"
         },
         {
             "name": "mnsami/composer-custom-directory-installer",
@@ -285,8 +282,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-13T23:16:14+00:00",
-            "published-time": "2026-10-13T23:18:16+00:00"
+            "time": "2026-10-13T23:16:14+00:00"
         },
         {
             "name": "php-pushover/php-pushover",
@@ -320,21 +316,20 @@
                 "issues": "https://github.com/cschalenborgh/php-pushover/issues",
                 "source": "https://github.com/cschalenborgh/php-pushover/tree/master"
             },
-            "time": "2019-09-26T19:38:11+00:00",
-            "published-time": "2019-09-26T19:39:24+00:00"
+            "time": "2019-09-26T19:38:11+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v7.5.0",
+            "version": "v7.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
+                "reference": "c8ee071bde55287b3b2984331a55224597a15bde"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
-                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/c8ee071bde55287b3b2984331a55224597a15bde",
+                "reference": "c8ee071bde55287b3b2984331a55224597a15bde",
                 "shasum": ""
             },
             "require": {
@@ -395,7 +390,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.0"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.2"
             },
             "funding": [
                 {
@@ -403,8 +398,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T09:11:57+00:00",
-            "published-time": "2026-12-07T09:13:15+00:00"
+            "time": "2026-12-28T23:28:49+00:00"
         },
         {
             "name": "psr/container",
@@ -457,8 +451,7 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
-            "time": "2021-11-05T16:47:00+00:00",
-            "published-time": "2021-11-05T16:53:27+00:00"
+            "time": "2021-11-05T16:47:00+00:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -508,8 +501,7 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00",
-            "published-time": "2019-03-25T15:31:44+00:00"
+            "time": "2019-01-08T18:20:26+00:00"
         },
         {
             "name": "symfony/config",
@@ -588,8 +580,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T10:36:03+00:00",
-            "published-time": "2026-12-16T08:30:08+00:00"
+            "time": "2026-12-15T10:36:03+00:00"
         },
         {
             "name": "symfony/dependency-injection",
@@ -673,8 +664,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T10:36:03+00:00",
-            "published-time": "2026-12-16T08:30:17+00:00"
+            "time": "2026-12-15T10:36:03+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -745,8 +735,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -831,8 +820,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-21T17:40:08+00:00",
-            "published-time": "2026-08-22T13:44:01+00:00"
+            "time": "2026-08-21T17:40:08+00:00"
         },
         {
             "name": "symfony/event-dispatcher-contracts",
@@ -912,8 +900,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:36+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -983,8 +970,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T12:29:56+00:00",
-            "published-time": "2026-12-16T08:29:27+00:00"
+            "time": "2026-12-15T12:29:56+00:00"
         },
         {
             "name": "symfony/http-foundation",
@@ -1067,8 +1053,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-16T07:05:10+00:00",
-            "published-time": "2026-12-16T08:29:37+00:00"
+            "time": "2026-12-16T07:05:10+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -1151,8 +1136,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-26T14:44:50+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -1237,8 +1221,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php83",
@@ -1318,8 +1301,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:21+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -1406,8 +1388,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00",
-            "published-time": "2026-11-04T11:25:33+00:00"
+            "time": "2026-10-20T17:38:25+00:00"
         },
         {
             "name": "symfony/var-exporter",
@@ -1488,8 +1469,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-14T11:09:55+00:00",
-            "published-time": "2026-12-16T08:31:00+00:00"
+            "time": "2026-12-14T11:09:55+00:00"
         },
         {
             "name": "twig/twig",
@@ -1569,8 +1549,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-21T07:59:46+00:00",
-            "published-time": "2026-12-21T08:00:16+00:00"
+            "time": "2026-12-21T07:59:46+00:00"
         },
         {
             "name": "viharm/php-db-auth",
@@ -1622,8 +1601,7 @@
                 "issues": "https://bitbucket.org/viharm/phpdbauth/issues",
                 "source": "https://bitbucket.org/viharm/phpdbauth/src/27ea793aae007d0d222650311f2af9a1f88865b3/?at=v2.7.1"
             },
-            "time": "2022-03-13T23:01:02+00:00",
-            "published-time": "2022-03-13T23:30:53+00:00"
+            "time": "2022-03-13T23:01:02+00:00"
         },
         {
             "name": "viharm/php-khelper",
@@ -1666,8 +1644,7 @@
                 "issues": "https://gitlab.com/viharm/phpKhelper/-/issues",
                 "source": "https://gitlab.com/viharm/phpKhelper/-/tree/v1.5.0"
             },
-            "time": "2025-08-29T20:41:11+00:00",
-            "published-time": "2025-08-29T20:58:41+00:00"
+            "time": "2025-08-29T20:41:11+00:00"
         },
         {
             "name": "viharm/php-ldap-auth",
@@ -1721,8 +1698,7 @@
                 "issues": "https://bitbucket.org/viharm/phpldapauth/issues",
                 "source": "https://bitbucket.org/viharm/phpldapauth/src/3c8c75a8aea7cddd6e8c581c0a7e1c44e52ad43c/?at=v2.6.0"
             },
-            "time": "2025-08-31T21:24:16+00:00",
-            "published-time": "2025-08-31T21:31:00+00:00"
+            "time": "2025-08-31T21:24:16+00:00"
         },
         {
             "name": "viharm/psm-ldap-auth",
@@ -1771,8 +1747,7 @@
                 "issues": "https://gitlab.com/viharm/PsmLDAPauth/issues",
                 "source": "https://gitlab.com/viharm/PsmLDAPauth/-/tree/v1.1.4"
             },
-            "time": "2022-03-13T19:46:17+00:00",
-            "published-time": "2022-03-13T19:47:41+00:00"
+            "time": "2022-03-13T19:46:17+00:00"
         }
     ],
     "packages-dev": [],
@@ -1792,5 +1767,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
